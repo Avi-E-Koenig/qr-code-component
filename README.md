@@ -23,7 +23,8 @@ This is a solution to the [QR code component challenge on Frontend Mentor](https
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Avi-E-Koenig/qr-code-component)
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/qr-code-component-using-semantic-html-css-grid-and-figma-tokens-Z5rCPua5Oe)
+- Repository: [GitHub](https://github.com/Avi-E-Koenig/qr-code-component)
 - Live Site URL: [avi-e-koenig.github.io/qr-code-component](https://avi-e-koenig.github.io/qr-code-component/)
 
 ## My process
@@ -59,6 +60,8 @@ Values were taken from the Figma file (colors, text presets, spacing scale, radi
 ```
 
 **Intrinsic image size prevents layout shift.** Adding `width`/`height` attributes to the QR image lets the browser reserve space before the PNG loads, while `max-width: 100%; height: auto` keeps it responsive.
+
+**A trade-off I'd revisit: the attribution footer vs. true centering.** The Figma frame has no footer, so the card sits dead-centre at y≈230px. Mine renders ~23px higher, because the grid centres the card in the space *above* the attribution footer (`grid-template-rows: 1fr auto`). I chose that over absolutely positioning the footer, which would centre the card perfectly but risks the footer overlapping it on short viewports. Next time I'd consider the footer from the start and decide whether it belongs in the visual composition at all.
 
 ### Continued development
 
