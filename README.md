@@ -35,7 +35,7 @@ Values were taken from the Figma file (colors, text presets, spacing scale, radi
 
 - Semantic HTML5 markup (`main` → `article`, single `h1`)
 - CSS custom properties mirroring the Figma design tokens
-- CSS Grid (page centering and card layout)
+- Flexbox (page layout) and CSS Grid (card layout)
 - Fluid sizing with `min()` and `rem` units
 - No frameworks or build step
 
@@ -61,7 +61,7 @@ Values were taken from the Figma file (colors, text presets, spacing scale, radi
 
 **Intrinsic image size prevents layout shift.** Adding `width`/`height` attributes to the QR image lets the browser reserve space before the PNG loads, while `max-width: 100%; height: auto` keeps it responsive.
 
-**A trade-off I'd revisit: the attribution footer vs. true centering.** The Figma frame has no footer, so the card sits dead-centre at y≈230px. Mine renders ~23px higher, because the grid centres the card in the space *above* the attribution footer (`grid-template-rows: 1fr auto`). I chose that over absolutely positioning the footer, which would centre the card perfectly but risks the footer overlapping it on short viewports. Next time I'd consider the footer from the start and decide whether it belongs in the visual composition at all.
+**True centering with an attribution footer.** The Figma frame has no footer, so the card sits dead-centre at y≈230px. My first version rendered ~23px higher, because the card was centred in the space _above_ the footer (`grid-template-rows: 1fr auto`). An absolutely positioned footer would fix that, but could overlap the card on short viewports. Instead, an empty `body::before` spacer and the footer now both use `flex: 1 0 0`: they grow equally, so the card is centred in the viewport, and on short screens the spacer collapses to nothing while the footer keeps its height.
 
 ### Continued development
 
